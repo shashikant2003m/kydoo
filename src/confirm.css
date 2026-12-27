@@ -1,0 +1,9 @@
+.confirm-back { position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:16px; background:#000a; -webkit-app-region:no-drag; }
+.confirm-box { display:grid; justify-items:center; gap:10px; width:min(380px,100%); max-height:100%; overflow:auto; padding:22px; text-align:center; background:var(--card, var(--bg)); color:var(--ink); border:1px solid var(--line); border-radius:14px; box-shadow:0 24px 60px #0007; }
+.confirm-icon { font-size:30px; color:#e5484d; }
+.confirm-box p { line-height:1.5; overflow-wrap:anywhere; }
+.confirm-box small { opacity:.6; font-size:11px; }
+.confirm-buttons { display:flex; gap:10px; width:100%; margin-top:6px; }
+.confirm-buttons button { flex:1; padding:10px; border:1px solid var(--line); border-radius:8px; font-weight:600; }
+.confirm-buttons .yes { background:#d93025; border-color:#d93025; color:#fff; }
+.confirm-buttons button:focus { outline:3px solid var(--ink); outline-offset:2px; }

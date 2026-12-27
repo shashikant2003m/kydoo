@@ -1,0 +1,119 @@
+/* Window buttons. The button is the click area; <i> is what each theme draws. */
+.controls { position:absolute; right:0; top:0; bottom:0; display:flex; align-items:stretch; padding-right:4px; -webkit-app-region:no-drag; z-index:60; }
+.drawing-window-header { position:relative; }
+.controls button { width:40px; padding:0; border:0; background:none; display:grid; place-items:center; }
+.controls button:active { scale:1; }
+.controls i { display:grid; place-items:center; width:26px; height:26px; border-radius:var(--r); transition:background .15s, box-shadow .15s, scale .12s, color .15s; }
+.controls button:active i { scale:.9; }
+.controls svg { width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+.controls button:focus-visible { outline:none; }
+.controls button:focus-visible i { outline:2px solid var(--accent); outline-offset:1px; }
+
+/* Flat: wide Windows-like blocks */
+[data-style="flat"] .controls { padding-right:0; }
+[data-style="flat"] .controls button { width:44px; }
+[data-style="flat"] .controls i { width:100%; height:100%; border-radius:0; }
+.controls button:hover i { background:color-mix(in srgb, var(--ink) 14%, transparent); }
+.controls .close:hover i { background:#d93025; color:#fff; }
+
+/* Material: round, lifts on hover */
+[data-style="material"] .controls i { border-radius:50%; }
+[data-style="material"] .controls button:hover i { box-shadow:0 2px 6px #0004; }
+
+/* Skeuomorphism: glossy lights */
+[data-style="skeuo"] .controls button { width:30px; }
+[data-style="skeuo"] .controls i { width:20px; height:20px; border-radius:50%; color:#3b2a00; border:1px solid #0005; box-shadow:inset 0 1px 1px #fff9, 0 2px 3px #0005; background:linear-gradient(#ffd866, #e6a100); }
+[data-style="skeuo"] .controls .max i { background:linear-gradient(#8ee07a, #2f9e38); color:#06310a; }
+[data-style="skeuo"] .controls .close i { background:linear-gradient(#ff8a80, #d93025); color:#3d0400; }
+[data-style="skeuo"] .controls svg { width:10px; height:10px; stroke-width:1.8; }
+[data-style="skeuo"] .controls button:hover i { filter:brightness(1.12); }
+
+/* Glassmorphism: frosted circles */
+[data-style="glass"] .controls button { width:34px; }
+[data-style="glass"] .controls i { border-radius:50%; background:var(--card); border:1px solid var(--line); box-shadow:0 2px 8px #0002; }
+[data-style="glass"] .controls button:hover i { background:color-mix(in srgb, var(--ink) 20%, transparent); }
+[data-style="glass"] .controls .close:hover i { background:#e5484dd9; color:#fff; }
+
+/* Neumorphism: soft raised keys that press in */
+[data-style="neu"] .controls button { width:36px; }
+[data-style="neu"] .controls i { width:24px; height:24px; border-radius:8px; background:var(--card); box-shadow:3px 3px 6px var(--lo), -3px -3px 6px var(--hi); }
+[data-style="neu"] .controls button:hover i { background:var(--card); color:var(--accent); }
+[data-style="neu"] .controls button:active i { box-shadow:inset 2px 2px 5px var(--lo), inset -2px -2px 5px var(--hi); }
+[data-style="neu"] .controls .close:hover i { color:#e5484d; }
+
+/* Minimalism: icons only */
+[data-style="minimal"] .controls i, [data-style="minimal"] .controls button:hover i { background:none; }
+[data-style="minimal"] .controls i { opacity:.75; }
+[data-style="minimal"] .controls button:hover i { opacity:1; }
+[data-style="minimal"] .controls svg { stroke-width:1; }
+[data-style="minimal"] .controls .close:hover i { color:#e5484d; }
+
+/* Neubrutalism: hard-edged blocks */
+[data-style="brutal"] .controls button { width:34px; }
+[data-style="brutal"] .controls i { width:24px; height:24px; color:#111; background:#fff; border:2px solid #111; box-shadow:2px 2px 0 var(--line); }
+[data-style="brutal"] .controls svg { stroke-width:2.2; stroke-linecap:square; }
+[data-style="brutal"] .controls button:hover i { background:#ffd84d; }
+[data-style="brutal"] .controls .max:hover i { background:#7ee2a8; }
+[data-style="brutal"] .controls .close i { background:#ff6b6b; }
+[data-style="brutal"] .controls .close:hover i { background:#e5383b; color:#fff; }
+[data-style="brutal"] .controls button:active i { box-shadow:none; translate:2px 2px; }
+
+/* Magic: gradient glow */
+[data-style="magic"] .controls i { border-radius:10px; }
+[data-style="magic"] .controls button:hover i { background:linear-gradient(120deg,#7c3aed,#db2777); color:#fff; box-shadow:0 0 14px #8b5cf6aa; }
+[data-style="magic"] .controls .close:hover i { background:linear-gradient(120deg,#e11d48,#f97316); box-shadow:0 0 14px #f43f5eaa; }
+
+/* Sidebar collapse button */
+.app .fold { display:grid; place-items:center; flex-shrink:0; width:30px; height:30px; margin:0 12px 2px; opacity:1; background:var(--card); border:1px solid color-mix(in srgb, var(--ink) 30%, transparent); box-shadow:0 1px 3px #0003; }
+.app.small .fold { align-self:center; }
+.app .fold:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
+.fold svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* Upcoming tasks panel: docked on wide windows, slides over the board on narrow ones */
+.body { position:relative; }
+.tasks-toggle { display:flex; align-items:center; gap:6px; margin-left:6px; white-space:nowrap; }
+.board .bar .tasks-toggle { border:1px solid var(--line); }
+.board .bar .tasks-toggle[aria-pressed="true"] { border-color:var(--accent); }
+.tasks-toggle b { min-width:18px; padding:0 5px; border-radius:9px; background:var(--accent); color:#fff; font-size:11px; line-height:18px; }
+.board .upcoming { flex:none; display:flex; flex-direction:column; overflow-y:auto; }
+.upcoming .head { display:flex; align-items:center; justify-content:space-between; }
+.board .upcoming .head button { display:block; flex-shrink:0; background:none; border:0; border-radius:var(--r); box-shadow:none; }
+.board .upcoming .head button:hover { background:var(--grad); }
+.board .upcoming.over { position:absolute; top:0; right:0; bottom:0; z-index:10; width:min(270px,85%); background:linear-gradient(var(--panel),var(--panel)), var(--bg); border-left:1px solid var(--line); box-shadow:-12px 0 30px #0005; animation:slidein .2s ease-out; }
+@keyframes slidein { from { translate:100% 0; } }
+
+/* Narrow windows */
+.lists section { flex:1 0 200px; }
+.tool-page { padding:16px; align-content:start; }
+@media (max-width:1000px) {
+  .drawing-library { grid-template-columns:1fr; }
+  .drawing-library-list { flex-direction:row; flex-wrap:wrap; }
+  .board .addcol span { display:none; }
+}
+@media (prefers-reduced-motion:reduce) { .board .upcoming.over { animation:none; } }
+
+/* Selecting and dragging several cards */
+.selection { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:6px 8px; border-bottom:1px solid var(--line); background:var(--panel); }
+.selection strong { margin-right:4px; }
+.board .selection button, .selection select { border:1px solid var(--line); border-radius:var(--r); }
+.selection select { font:inherit; color:var(--ink); background:var(--bg); padding:5px 8px; }
+.selection .end { margin-left:auto; }
+.selection :disabled { opacity:.45; }
+.board article.picked { outline:3px solid var(--accent); outline-offset:-1px; }
+article.lifted, .shelf article.lifted { display:none; }
+article[data-id] { user-select:none; }
+.board .bar [data-drop].target { outline:1px dashed color-mix(in srgb, var(--ink) 45%, transparent); outline-offset:-1px; }
+.board .bar [data-drop].drop { outline:2px solid var(--accent); background:var(--accent); color:#fff; scale:1.08; }
+.ghost { background:var(--card); border:1px solid var(--line); border-radius:var(--r); }
+.ghost .count { align-self:flex-start; padding:1px 8px; border-radius:9px; background:var(--accent); color:#fff; font-size:11px; }
+
+/* Large drop targets, shown only while dragging */
+.ghost { transition:scale .16s, translate .16s, opacity .16s, rotate .15s; }
+.ghost.mini { animation:none; scale:.28; translate:16px 20px; opacity:.85; }
+.ghost.mini.aside { translate:34px -40px; }
+.dock { position:fixed; left:50%; bottom:22px; translate:-50% 0; z-index:45; display:flex; gap:14px; padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:calc(var(--r) + 8px); box-shadow:0 18px 44px #0008; animation:dockin .18s ease-out; }
+.dock > div { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; width:170px; height:84px; border:2px dashed color-mix(in srgb, var(--ink) 45%, transparent); border-radius:var(--r); font-weight:600; transition:scale .14s, background .14s; }
+.dock svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.dock .drop { scale:1.08; border-style:solid; border-color:var(--accent); background:var(--accent); color:#fff; }
+.dock .bin.drop { border-color:#d93025; background:#d93025; }
+@keyframes dockin { from { opacity:0; translate:-50% 30px; } }

@@ -1,0 +1,125 @@
+{
+  "boards": [
+    {
+      "id": "15a54b7f-3618-410a-9680-da1995e1477e",
+      "name": "My board copy copy",
+      "group": "Personal",
+      "lists": [
+        {
+          "id": "de41b887-f0bd-45d9-8c10-96d5ab4415d0",
+          "name": "Doing",
+          "color": "#ff00ae",
+          "cards": []
+        },
+        {
+          "id": "97b1edf5-5852-4a1d-a521-9a2db42f5717",
+          "name": "dsfgf",
+          "color": "#1f7a4d",
+          "cards": []
+        },
+        {
+          "id": "c7cf0656-9cfa-4401-bc65-bb6b7edc6f86",
+          "name": "sfdsdd",
+          "color": "#1f7a4d",
+          "cards": []
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "e6df7e6c-eced-4e28-a2ca-5ed9315bb9ce",
+      "title": "",
+      "text": "",
+      "items": null,
+      "color": "#22c55e",
+      "icon": "📝",
+      "labels": [
+        "important"
+      ],
+      "date": "2026-12-25",
+      "remind": "2026-12-24T23:15",
+      "pinned": true,
+      "state": "active",
+      "drawing": null
+    },
+    {
+      "id": "3a732f76-4115-433a-bafb-bfa53e7095ec",
+      "title": "",
+      "text": "\n",
+      "items": [],
+      "color": "#8b5cf6",
+      "icon": "🎯",
+      "labels": [],
+      "date": "",
+      "remind": "",
+      "pinned": false,
+      "state": "active",
+      "drawing": null
+    },
+    {
+      "id": "1f7fec0e-f1d5-4c89-b5c0-66e1786929d4",
+      "title": "",
+      "text": "",
+      "items": null,
+      "color": "#8b5cf6",
+      "icon": "📝",
+      "labels": [],
+      "date": "",
+      "remind": "",
+      "pinned": false,
+      "state": "active",
+      "drawing": null
+    },
+    {
+      "id": "3a637d70-212b-43e7-a2cb-ded552b8aa8c",
+      "title": "",
+      "text": "",
+      "items": null,
+      "color": "#8b5cf6",
+      "icon": "📝",
+      "labels": [],
+      "date": "",
+      "remind": "",
+      "pinned": false,
+      "state": "active",
+      "drawing": null
+    },
+    {
+      "id": "55774ef2-22d2-4518-bbac-ebdec41e6986",
+      "title": "",
+      "text": "",
+      "items": null,
+      "color": "#8b5cf6",
+      "icon": "📝",
+      "labels": [],
+      "date": "",
+      "remind": "",
+      "pinned": false,
+      "state": "active",
+      "drawing": null
+    },
+    {
+      "id": "291927c9-ba79-40db-ac26-4f11df3e5235",
+      "title": "Hi",
+      "text": "Hi, there",
+      "items": null,
+      "color": "#8b5cf6",
+      "icon": "",
+      "labels": [],
+      "date": "",
+      "remind": "",
+      "pinned": false,
+      "state": "active",
+      "drawing": null
+    }
+  ],
+  "labels": [
+    {
+      "id": "important",
+      "icon": "⭐",
+      "name": "Important",
+      "protected": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+/* Uses the theme tokens only, so every style works in light and dark. */
+.dash { display:flex; flex-direction:column; gap:20px; width:100%; max-width:1100px; margin:0 auto; padding:24px; }
+.d-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+.d-head h2 { font-size:24px; }
+.d-head p { opacity:.75; }
+.d-head em { font-style:normal; color:#e5484d; font-weight:600; }
+.d-actions, .d-running { display:flex; flex-wrap:wrap; gap:10px; }
+.d-actions button, .d-running button { padding:9px 14px; background:var(--card); border:var(--bw) solid var(--line); border-radius:var(--r); box-shadow:var(--sh); }
+.d-actions button.main { background:var(--accent); color:#fff; }
+.d-running b { margin-left:10px; font-variant-numeric:tabular-nums; }
+.d-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; align-items:start; }
+.d-card { background:var(--card); border:var(--bw) solid var(--line); border-radius:var(--r); box-shadow:var(--sh); padding:16px; min-width:0; }
+.d-card h3 { font-size:14px; margin-bottom:10px; }
+.d-card ul { list-style:none; padding:0; }
+.d-card li button { display:flex; justify-content:space-between; gap:12px; width:100%; text-align:left; padding:9px 6px; border-bottom:1px solid var(--line); }
+.d-card li span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.d-card li small { flex:none; opacity:.7; }
+.d-card li .late small { color:#e5484d; opacity:1; }
+.d-notes { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; }
+.d-notes button { display:flex; flex-direction:column; gap:4px; min-width:0; height:84px; overflow:hidden; text-align:left; padding:10px; border:1px solid var(--line); border-top:4px solid var(--tint); border-radius:var(--r); }
+.d-notes strong { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.d-notes small { opacity:.7; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.d-empty { opacity:.65; font-size:14px; }

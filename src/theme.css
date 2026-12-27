@@ -1,0 +1,9 @@
+/* Light = soft UI (neumorphism). Dark = glass with a purple glow. */
+:root { --bg: #e8e8ee; --side: #e8e8ee; --ink: #333a4d; --line: #d2d2dc; --accent: #7c5ce0; --glass: #ececf2;
+  --grad: linear-gradient(135deg, #7c5ce0, #a855f7); --shadow: 5px 5px 12px #c5c5cf, -5px -5px 12px #fff; --page: #e8e8ee; }
+:root[data-theme="dark"] { --bg: #1d1b38; --side: #ffffff0d; --ink: #eeeaff; --line: #ffffff22; --accent: #a78bfa; --glass: #ffffff14;
+  --grad: linear-gradient(135deg, #7c3aed, #db2777); --shadow: 0 4px 16px #0005;
+  --page: radial-gradient(circle at 90% 0%, #6d28d955, transparent 45%), radial-gradient(circle at 10% 100%, #db277744, transparent 45%), #17152e; }
+body { background: var(--page); }
+.item { transition: translate .2s, background .2s; }
+.item.active { background: var(--grad); color: #fff; box-shadow: var(--shadow); }

@@ -1,0 +1,71 @@
+{
+  "name": "kydoo",
+  "productName": "Kydoo",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && electron . --dev\"",
+    "start": "vite build && electron .",
+    "dist": "vite build && electron-builder --win --x64",
+    "store": "vite build && electron-builder --win appx --x64"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.0",
+    "wait-on": "^8.0.0"
+  },
+  "description": "Notes, tasks and study tools for students",
+  "author": "Shashikant Kumar",
+  "build": {
+    "appId": "com.kydoo.desktop",
+    "productName": "Kydoo",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "files.js",
+      "winclip.js",
+      "progress.js",
+      "dist/**",
+      "assets/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/kydoo.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "shortcutName": "Kydoo",
+      "artifactName": "Kydoo-Setup-${version}.${ext}"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "appx": {
+      "identityName": "shashikant.kydoo",
+      "publisher": "CN=0DF77068-A3BB-41E9-B3CC-6DCE033E6E5E",
+      "publisherDisplayName": "shashikant",
+      "displayName": "kydoo",
+      "applicationId": "Kydoo",
+      "backgroundColor": "transparent",
+      "languages": [
+        "en-US"
+      ],
+      "artifactName": "Kydoo-Store-${version}.${ext}"
+    }
+  }
+}

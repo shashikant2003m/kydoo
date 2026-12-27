@@ -1,0 +1,11 @@
+.f-progress { position:fixed; right:18px; bottom:18px; z-index:70; width:min(340px, calc(100% - 36px)); padding:14px; background:var(--card, var(--bg)); color:var(--ink); border:1px solid var(--line); border-radius:12px; box-shadow:0 16px 48px #0006; font-size:13px; }
+.f-progress p { margin:4px 0 0; opacity:.75; }
+.f-progress-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.f-progress-top { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.f-progress-top strong { margin-right:auto; }
+.f-progress-top button { padding:0 6px; }
+.f-bar-track { height:12px; overflow:hidden; background:var(--line); border-radius:99px; }
+.f-bar-track div { height:100%; background:#22a55a; border-radius:99px; transition:width .12s linear; }
+.f-bar-track.stopped div { background:#d97706; }
+.f-progress-cancel { display:block; margin:6px 0 0 auto; padding:5px 16px; border:1px solid var(--line); border-radius:6px; }
+.f-progress-cancel:disabled { opacity:.4; }

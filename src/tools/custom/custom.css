@@ -1,0 +1,82 @@
+/* One face: everything inside is sized against the face itself (cqmin). */
+.cf { position:relative; width:100%; height:100%; overflow:hidden; line-height:1.2; text-align:center; user-select:none; }
+.cf-face { position:absolute; inset:0; overflow:hidden; container-type:size; }
+.cf-round .cf-face, .cf-square .cf-face { inset:auto; top:50%; left:50%; translate:-50% -50%; height:92%; aspect-ratio:1; border-radius:50%; box-shadow:0 10px 34px #0008; }
+.cf-square .cf-face { border-radius:22%; }
+.cf { container-type:size; }
+.cf-round .cf-face, .cf-square .cf-face { width:92cqmin; height:92cqmin; }
+.cf-wall, .cf-wall i, .cf-wall img { position:absolute; inset:0; width:100%; height:100%; }
+.cf-wall img { object-fit:cover; filter:blur(5cqmin) brightness(.6); transform:scale(1.2); }
+.cf-photo, .cf-shade { position:absolute; inset:0; overflow:hidden; }
+.cf-shade { pointer-events:none; }
+.cf-photo { container-type:size; }
+.cf-photo img { display:block; width:100%; height:100%; max-width:none; }
+.cf-photo img.turned { position:absolute; top:50%; left:50%; width:100cqh; height:100cqw; }
+.cf-item { position:absolute; translate:-50% -50%; }
+.cf-item.date, .cf-item.text { white-space:nowrap; font-weight:600; }
+.cf-item.drag { cursor:move; touch-action:none; outline:1px dashed transparent; outline-offset:4px; }
+.cf-item.drag:hover { outline-color:#fff; }
+.cf-plate.circle { border-radius:50%; aspect-ratio:1; display:grid; align-items:center; padding:7%; }
+.cf-plate.card { border-radius:9%/14%; padding:5%; }
+
+/* the built-in faces, recoloured; app styles must not restyle them on a photo */
+.cf.cf .wf { display:block; width:100%; height:auto; overflow:visible; --mark:var(--c); --tint:var(--a); --card:#0006; fill:var(--c); font-family:var(--font); font-weight:600; filter:none; }
+.cf.cf .wf :is(.wf-dial,.wf-card,.wf-arc,.wf-sand) { filter:none; }
+.cf.cf .wf .wf-dial { fill:none; stroke:color-mix(in srgb,var(--c) 45%,transparent); stroke-width:1.5; }
+.cf.cf .wf .wf-card { fill:#0008; stroke:none; }
+.cf.cf .wf .wf-split { stroke:#0008; }
+.cf.cf .wf .wf-hand { fill:var(--h); }
+.cf.cf .wf .wf-hand line { stroke:var(--h); }
+.cf.cf .wf .wf-second line { stroke:var(--a); }
+.cf.cf .wf .wf-second :is(circle,path) { fill:var(--a); }
+.cf.cf .wf.wf-neon, .cf.cf .wf .wf-neon { filter:drop-shadow(0 0 4px var(--a)); }
+
+.cf-tabs { margin-bottom:16px; }
+.cf-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+.cf-bar input, .cf-text, .cf-settings select { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:var(--r); padding:8px 11px; }
+.cf-bar input { flex:1; min-width:160px; }
+
+.cf-gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; }
+.cf-card strong { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.t-page .cf-thumb { display:block; width:100%; aspect-ratio:var(--screen,1.78); padding:0; overflow:hidden; border-radius:var(--r); }
+.cf-empty { display:grid; justify-items:center; gap:8px; width:100%; padding:60px 20px; border:2px dashed var(--line); border-radius:var(--r); }
+.cf-empty span { font-size:44px; }
+
+.cf-work { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr); gap:18px; align-items:start; }
+.cf-side { position:sticky; top:0; display:flex; flex-direction:column; gap:8px; }
+.cf-stage { width:100%; aspect-ratio:var(--screen,1.78); overflow:hidden; border-radius:var(--r); box-shadow:var(--sh); }
+.cf-settings { gap:14px; }
+.cf-settabs { border-bottom:1px solid var(--line); padding-bottom:12px; }
+.cf-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:13px; }
+.cf-range { display:grid; gap:3px; font-size:13px; }
+.cf-range span { display:flex; justify-content:space-between; }
+.cf-range b { opacity:.6; }
+.cf-range input { width:100%; accent-color:var(--accent); }
+.cf-colours { display:flex; flex-wrap:wrap; gap:16px; }
+.cf-colour { display:flex; align-items:center; gap:7px; font-size:13px; cursor:pointer; }
+.cf-colour input { width:38px; height:32px; padding:0; border:1px solid var(--line); border-radius:8px; background:none; cursor:pointer; }
+.cf-styles { display:grid; grid-template-columns:repeat(auto-fill,minmax(82px,1fr)); gap:8px; max-height:290px; overflow:auto; padding:3px; }
+.cf-looks { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
+.t-page :is(.cf-styles,.cf-looks) button { display:grid; gap:4px; padding:5px; border:2px solid var(--line); border-radius:var(--r); }
+.t-page .cf-styles button[aria-pressed="true"] { border-color:var(--tint); box-shadow:0 0 0 2px var(--tint); }
+.cf-styles .cf { aspect-ratio:1; height:auto; border-radius:8px; }
+.cf-looks .cf { aspect-ratio:16/10; height:auto; border-radius:8px; }
+
+.fs .cf.cf-full { position:absolute; inset:0; }
+.fs:has(.cf-full) .t-actions, .fs:has(.cf-full) .fs-exit { z-index:2; }
+.fs:has(.cf-full) .t-actions { position:absolute; bottom:24px; left:0; right:0; }
+.cf-shown { align-self:center; color:#fff; text-shadow:0 1px 6px #000; }
+
+/* The settings scroll on their own, so the page and the preview stay still while you change tabs. */
+.cf-settings { max-height:max(300px, calc(100vh - 200px)); overflow:auto; }
+.cf-settings > * { flex-shrink:0; }
+@container (max-width:780px) {
+  .cf-work { grid-template-columns:1fr; }
+  /* narrow window: the preview stays on top while you scroll the settings */
+  .cf-side { z-index:3; padding-bottom:8px; background:var(--bg); }
+  .cf-side p { display:none; }
+  .cf-stage { width:min(100%, calc(40vh * var(--screen, 1.78))); margin:0 auto; }
+  .cf-settings { max-height:none; overflow:visible; }
+}
+.cf-card .t-chips button { padding:5px 9px; font-size:12.5px; }
+.fs:has(.cf-full) .t-btn { background:#000a; color:#fff; border-color:#fff3; }
